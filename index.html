@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabores da Marta | Doces & Salgados Artesanais</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVEGAÇÃO ================= -->
+  <header class="sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+          <span class="brand-badge"><i class="bi bi-cake2-fill"></i></span>
+          <div>
+            <span class="brand-title d-block lh-1">Sabores da Marta</span>
+            <small class="brand-subtitle">Doces & Salgados Artesanais</small>
+          </div>
+        </a>
+
+        <!-- Controles (Tema + Carrinho + Menu Mobile) -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="themeToggle" class="btn btn-icon" aria-label="Alternar tema claro ou escuro" title="Alternar Tema">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+          </button>
+
+          <button class="btn btn-cart position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+            <i class="bi bi-bag-heart-fill me-1"></i>
+            <span class="d-none d-sm-inline">Pedido</span>
+            <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu">
+            <i class="bi bi-list fs-2"></i>
+          </button>
+        </div>
+
+        <!-- Links Âncora -->
+        <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="navbarNav">
+          <ul class="navbar-nav gap-lg-3 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cardapio" data-filter-link="doces">Doces</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cardapio" data-filter-link="salgados">Salgados</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cardapio" data-filter-link="kits">Kits Festa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="inicio" class="hero-section py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="badge-pill-custom mb-3 d-inline-block">
+              <i class="bi bi-stars me-1"></i> Feito sob encomenda com afeto
+            </span>
+            <h1 class="display-4 fw-bold mb-3 hero-title">
+              O sabor caseiro que transforma a sua festa.
+            </h1>
+            <p class="lead mb-4 hero-text">
+              Salgados sequinhos e crocantes, doces gourmet enrolados à mão e kits completos para aniversários, reuniões ou aquele lanche especial da tarde.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#cardapio" class="btn btn-primary-custom btn-lg px-4">
+                <i class="bi bi-book-half me-2"></i>Ver Cardápio
+              </a>
+              <button type="button" class="btn btn-outline-custom btn-lg px-4" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="bi bi-whatsapp me-2"></i>Fazer Encomenda
+              </button>
+            </div>
+
+            <div class="row g-3 mt-4 pt-3 border-top border-subtle">
+              <div class="col-4">
+                <strong class="d-block fs-5 text-accent">100%</strong>
+                <small class="text-muted-custom">Artesanal e fresco</small>
+              </div>
+              <div class="col-4">
+                <strong class="d-block fs-5 text-accent">48h</strong>
+                <small class="text-muted-custom">Antecedência ideal</small>
+              </div>
+              <div class="col-4">
+                <strong class="d-block fs-5 text-accent">+500</strong>
+                <small class="text-muted-custom">Festas atendidas</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-image-wrapper">
+              <img
+                src="imagens/herooo.png"
+                alt="Mesa farta com doces e salgados artesanais da Sabores da Marta"
+                class="img-fluid rounded-4 shadow-lg hero-img"
+              />
+              <div class="floating-card shadow">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="floating-icon"><i class="bi bi-award-fill"></i></div>
+                  <div>
+                    <strong class="d-block">Receita de Família</strong>
+                    <small class="text-muted-custom">Ingredientes selecionados</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALCULADORA DE FESTA (COMPACTA) ================= -->
+    <section id="calculadora" class="py-3 section-alt border-top border-bottom border-subtle">
+      <div class="container">
+        <div class="calc-bar d-flex flex-wrap align-items-center justify-content-between gap-3 py-1">
+          <div class="d-flex align-items-center gap-2">
+            <span class="calc-mini-icon"><i class="bi bi-calculator-fill"></i></span>
+            <div>
+              <strong class="d-block lh-1 small text-uppercase text-accent">Calculadora de Festa</strong>
+              <small class="text-muted-custom">Média de 10 salgados e 5 doces por pessoa</small>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3">
+            <div class="input-group input-group-sm" style="width: 175px;">
+              <span class="input-group-text">Convidados</span>
+              <input type="number" id="guestCount" class="form-control fw-bold text-center" min="5" max="500" value="20" />
+            </div>
+
+            <div class="calc-pill px-3 py-1 rounded-pill small">
+              <span class="text-muted-custom">Salgados:</span>
+              <strong class="text-accent" id="calcSalgados">200 un.</strong>
+              <small class="text-muted-custom" id="calcCentosSalgados">(2 centos)</small>
+            </div>
+
+            <div class="calc-pill px-3 py-1 rounded-pill small">
+              <span class="text-muted-custom">Doces:</span>
+              <strong class="text-accent" id="calcDoces">100 un.</strong>
+              <small class="text-muted-custom" id="calcCentosDoces">(1 cento)</small>
+            </div>
+
+            <button type="button" id="addSuggestedBtn" class="btn btn-primary-custom btn-sm px-3">
+              <i class="bi bi-plus-circle me-1"></i>Adicionar Sugestão
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATÁLOGO DE PRODUTOS ================= -->
+    <section id="cardapio" class="py-5">
+      <div class="container">
+        <div class="text-center mx-auto mb-4" style="max-width: 620px;">
+          <span class="text-uppercase fw-bold small text-accent">Cardápio Digital</span>
+          <h2 class="display-6 fw-bold mt-1">Escolha suas delícias</h2>
+          <p class="text-muted-custom">
+            Filtre por categoria, adicione os itens desejados e envie sua pré-encomenda pronta para o nosso WhatsApp.
+          </p>
+        </div>
+
+        <!-- Botões de Filtro -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filtro de categorias">
+          <button type="button" class="btn filter-btn active" data-category="todos">Todos os Itens</button>
+          <button type="button" class="btn filter-btn" data-category="doces">Doces Artesanais</button>
+          <button type="button" class="btn filter-btn" data-category="salgados">Salgados</button>
+          <button type="button" class="btn filter-btn" data-category="kits">Kits Festa</button>
+        </div>
+
+        <!-- Grid de Produtos (8 Itens prontos para suas imagens locais em imagens/*.jpg) -->
+        <div class="row g-4" id="productGrid">
+
+          <!-- PRODUTO 1: DOCE -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="doces">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/brigadeiro.jpg" alt="Cento de Brigadeiro Gourmet" loading="lazy" />
+                <span class="category-tag">Doces</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">100 unidades</small>
+                <h3 class="h5 fw-bold mb-2">Cento de Brigadeiro Gourmet</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Feito com chocolate nobre 50% cacau e granulado belga macio. Enrolados à mão.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 135,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(1)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 2: DOCE -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="doces">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/morango.jpg" alt="Bolo de Pote Ninho com Morango" loading="lazy" />
+                <span class="category-tag">Doces</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">Unidade (250ml)</small>
+                <h3 class="h5 fw-bold mb-2">Bolo de Pote Ninho com Morango</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Massa fofinha de baunilha, creme artesanal de Leite Ninho e morangos frescos picados.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 14,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(2)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 3: DOCE -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="doces">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/pudim.jpg" alt="Pudim de Leite Condensado" loading="lazy" />
+                <span class="category-tag">Doces</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">Forma inteira (1,2kg)</small>
+                <h3 class="h5 fw-bold mb-2">Pudim de Leite Condensado</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Receita tradicional da Dona Marta: textura lisa, sem furinhos e calda de caramelo dourada.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 65,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(3)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 4: SALGADO -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="salgados">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/coxinha.jpg" alt="Cento de Coxinha de Frango" loading="lazy" />
+                <span class="category-tag">Salgados</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">100 unidades</small>
+                <h3 class="h5 fw-bold mb-2">Cento de Coxinha de Frango</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Massa cremosa de batata com recheio generoso de frango desfiado temperado na hora.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 95,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(4)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 5: SALGADO -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="salgados">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/variados.jpg" alt="Cento de Salgados Variados" loading="lazy" />
+                <span class="category-tag">Salgados</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">100 unidades</small>
+                <h3 class="h5 fw-bold mb-2">Cento de Salgados Variados</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Mix festivo com coxinha, bolinha de queijo, kibe com hortelã e rissole de carne.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 98,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(5)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 6: SALGADO -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="salgados">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/empada.jpg" alt="Empadinha Artesanal de Palmito" loading="lazy" />
+                <span class="category-tag">Salgados</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">Bandeja com 25 un.</small>
+                <h3 class="h5 fw-bold mb-2">Empadinha Artesanal de Palmito</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">Massa podre que derrete na boca com recheio cremoso de palmito e azeitonas.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 45,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(6)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 7: KIT FESTA -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="kits">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/festa.jpg" alt="Kit Festa Prática Completo" loading="lazy" />
+                <span class="category-tag">Kits Festa</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">Serve 20 pessoas</small>
+                <h3 class="h5 fw-bold mb-2">Kit Festa Prática Completo</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">1 bolo recheado (2kg) + 200 salgados variados + 100 docinhos tradicionais.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 260,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(7)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- PRODUTO 8: KIT FESTA -->
+          <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="kits">
+            <article class="product-card">
+              <div class="product-img-container">
+                <img src="imagens/cafe.jpg" alt="Kit Café da Tarde Especial" loading="lazy" />
+                <span class="category-tag">Kits Festa</span>
+              </div>
+              <div class="product-body">
+                <small class="text-muted-custom fw-semibold mb-1">Serve 8 pessoas</small>
+                <h3 class="h5 fw-bold mb-2">Kit Café da Tarde Especial</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">1 bolo caseiro de cenoura com chocolate + 30 salgados assados + 15 brigadeiros.</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+                  <span class="product-price">R$ 89,00</span>
+                  <button type="button" class="btn btn-primary-custom btn-sm px-3" onclick="addToCart(8)">
+                    <i class="bi bi-plus-lg me-1"></i>Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / CONTATO ================= -->
+  <footer id="contato" class="footer-section pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-subtle">
+        <div class="col-lg-4">
+          <h3 class="h5 fw-bold mb-3">Sabores da Marta</h3>
+          <p class="text-muted-custom small">
+            Produção artesanal de doces finos, bolos caseiros e salgados para festas. Tudo preparado com muito carinho na cozinha da Dona Marta.
+          </p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-custom btn-sm">
+              <i class="bi bi-instagram me-1"></i> @saboresdamarta
+            </a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3">Horário de Atendimento</h4>
+          <ul class="list-unstyled small text-muted-custom">
+            <li class="mb-2"><i class="bi bi-clock me-2 text-accent"></i>Segunda a Sexta: 08h às 19h</li>
+            <li class="mb-2"><i class="bi bi-clock me-2 text-accent"></i>Sábados: 08h às 16h</li>
+            <li><i class="bi bi-calendar-check me-2 text-accent"></i>Encomendas para festas: 48h de antecedência</li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3">Entrega & Retirada</h4>
+          <ul class="list-unstyled small text-muted-custom">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-accent"></i>Retirada no Bairro Jardim das Flores</li>
+            <li class="mb-2"><i class="bi bi-truck me-2 text-accent"></i>Entregas em toda a região (consulte taxa)</li>
+            <li><i class="bi bi-credit-card me-2 text-accent"></i>Aceitamos Pix, Cartão e Dinheiro</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-muted-custom">
+        <p class="mb-2 mb-sm-0">&copy; 2026 Sabores da Marta - Todos os direitos reservados.</p>
+        <p class="mb-0">Projeto Prático • Curso Técnico em Desenvolvimento de Sistemas</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <a
+    href="https://wa.me/5511999999999?text=Ol%C3%A1%20Dona%20Marta!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float shadow-lg"
+    aria-label="Falar com Dona Marta no WhatsApp"
+    title="Falar no WhatsApp"
+  >
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- ================= OFFCANVAS CARRINHO / SACOLA ================= -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-subtle">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart-fill text-accent me-2"></i>Sua Pré-Encomenda
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+      <div class="border-top border-subtle pt-3 mt-3">
+        <div class="mb-3">
+          <label for="customerName" class="form-label small fw-semibold">Seu Nome (opcional)</label>
+          <input type="text" id="customerName" class="form-control form-control-sm" placeholder="Ex: Ana Paula" />
+        </div>
+
+        <div class="mb-3">
+          <label for="orderNotes" class="form-label small fw-semibold">Data da festa / Observações</label>
+          <input type="text" id="orderNotes" class="form-control form-control-sm" placeholder="Ex: Sábado às 15h, metade coxinha e metade kibe" />
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Total Estimado:</span>
+          <strong class="fs-4 text-accent" id="cartTotal">R$ 0,00</strong>
+        </div>
+
+        <button type="button" id="sendWhatsappBtn" class="btn btn-success w-100 btn-lg fw-semibold" disabled>
+          <i class="bi bi-whatsapp me-2"></i>Enviar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="addedToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="toastMessage">
+          Item adicionado à sacola!
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JavaScript Personalizado -->
+  <script src="script.js"></script>
+</body>
+</html>

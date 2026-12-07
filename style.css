@@ -1,0 +1,436 @@
+/* ================= VARIÁVEIS DE TEMA (CLARO E ESCURO) ================= */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #fbf6f3;
+  --bg-card: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --text-primary: #1f191a;
+  --text-muted: #6c5f61;
+  --accent-primary: #7c1d2e;     /* Vinho Bordô Gastronômico */
+  --accent-hover: #5c1320;
+  --accent-gold: #c9933b;        /* Dourado / Mostarda Quente */
+  --border-color: rgba(124, 29, 46, 0.12);
+  --shadow-soft: 0 12px 30px rgba(31, 25, 26, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121011;
+  --bg-secondary: #1b1718;
+  --bg-card: #221d1f;
+  --header-bg: rgba(18, 16, 17, 0.95);
+  --text-primary: #f7f3f0;
+  --text-muted: #b5a9ab;
+  --accent-primary: #d49b42;     /* Dourado em destaque no modo escuro */
+  --accent-hover: #e3ad56;
+  --accent-gold: #d49b42;
+  --border-color: rgba(212, 155, 66, 0.16);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ================= ESTILOS GERAIS ================= */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-accent {
+  color: var(--accent-primary) !important;
+}
+
+.text-muted-custom {
+  color: var(--text-muted) !important;
+}
+
+.border-subtle {
+  border-color: var(--border-color) !important;
+}
+
+.section-alt {
+  background-color: var(--bg-secondary);
+}
+
+/* ================= HEADER & NAVBAR ================= */
+header {
+  background-color: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease;
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 12px rgba(124, 29, 46, 0.25);
+}
+
+[data-theme="dark"] .brand-badge {
+  color: #121011;
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.brand-subtitle {
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.nav-link {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--accent-gold);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-primary) !important;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar-toggler {
+  color: var(--text-primary);
+}
+
+/* ================= BOTÕES ================= */
+.btn-primary-custom {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .btn-primary-custom {
+  color: #121011;
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(124, 29, 46, 0.25);
+}
+
+[data-theme="dark"] .btn-primary-custom:hover {
+  color: #121011;
+}
+
+.btn-outline-custom {
+  border: 1.5px solid var(--accent-primary);
+  color: var(--accent-primary);
+  font-weight: 600;
+  border-radius: 10px;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-custom:hover {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-outline-custom:hover {
+  color: #121011;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.btn-cart {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.45rem 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.btn-cart:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+  background: radial-gradient(circle at top right, rgba(201, 147, 59, 0.08), transparent 55%),
+              var(--bg-primary);
+}
+
+.badge-pill-custom {
+  background-color: var(--bg-secondary);
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+}
+
+.hero-image-wrapper {
+  position: relative;
+}
+
+.hero-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border: 4px solid var(--bg-secondary);
+  background-color: var(--bg-secondary);
+}
+
+.floating-card {
+  position: absolute;
+  bottom: -18px;
+  left: 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+}
+
+.floating-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(201, 147, 59, 0.16);
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* ================= CALCULADORA DE FESTA (COMPACTA) ================= */
+.calc-mini-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: rgba(201, 147, 59, 0.16);
+  color: var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.calc-pill {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.input-group-text {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ================= FILTROS & CARDS DE PRODUTOS ================= */
+.filter-btn {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 0.5rem 1.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] .filter-btn.active {
+  color: #121011;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-gold);
+}
+
+.product-img-container {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}
+
+.product-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-container img {
+  transform: scale(1.06);
+}
+
+.category-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(31, 25, 26, 0.82);
+  color: #f7f3f0;
+  border: 1px solid rgba(201, 147, 59, 0.4);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+
+.product-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* ================= OFFCANVAS & FORMULÁRIOS ================= */
+.offcanvas {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.form-control {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.form-control:focus {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 0.2rem rgba(201, 147, 59, 0.22);
+}
+
+.cart-item-row {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.toast {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .toast {
+  color: #121011;
+}
+
+/* ================= FOOTER & WHATSAPP FLUTUANTE ================= */
+.footer-section {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  z-index: 1040;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  color: #ffffff;
+}
+
+@media (max-width: 576px) {
+  .hero-img {
+    height: 280px;
+  }
+}
